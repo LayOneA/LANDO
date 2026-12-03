@@ -1,0 +1,35 @@
+# Author: YANG Jiahao
+# Github: LayOneA
+# Email: layonea134@gmail.com
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lando-research-agent"
+version = "1.0.0"
+description = "A full-text-grounded AI research ideation and independent review agent"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [
+  { name = "YANG Jiahao", email = "layonea134@gmail.com" },
+]
+requires-python = ">=3.11"
+dependencies = [
+  "pypdf>=5.0,<8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+lando = "lando.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lando"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+

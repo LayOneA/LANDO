@@ -1,0 +1,44 @@
+# Author: YANG Jiahao
+# Github: LayOneA
+# Email: layonea134@gmail.com
+
+[writer]
+provider = "gpt"
+model = "gpt-5.2"
+
+[[reviewers]]
+name = "prior-art"
+provider = "gemini"
+model = "gemini-3-pro-preview"
+focus = "Prior art, semantic collisions, and novelty"
+
+[[reviewers]]
+name = "methodology"
+provider = "claude-code"
+model = "sonnet"
+focus = "Methodological validity, failure modes, and falsification"
+
+# Supported provider values:
+#   gpt          OPENAI_API_KEY; optional OPENAI_BASE_URL
+#   gemini       GEMINI_API_KEY
+#   claude-code  authenticated `claude` executable; optional CLAUDE_CODE_BIN
+#   deepseek     DEEPSEEK_API_KEY; optional DEEPSEEK_BASE_URL
+#   doubao       DOUBAO_API_KEY; optional DOUBAO_BASE_URL
+
+[workflow]
+papers = 20
+chunks_per_query = 8
+max_context_chars = 60000
+review_workers = 4
+candidate_ideas = 3
+revision_rounds = 1
+request_retries = 3
+citation_papers = 10
+sources = ["openalex", "arxiv", "crossref", "dblp"]
+
+[openalex]
+email = "researcher@example.org"
+
+[semantic_scholar]
+api_key_env = "SEMANTIC_SCHOLAR_API_KEY"
+
